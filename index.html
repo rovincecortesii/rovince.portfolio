@@ -297,11 +297,18 @@
   .proof-item{ background:var(--paper-2); border:1px solid var(--line); border-radius:4px; padding:16px; }
   .proof-item strong{ display:block; color:var(--ink-navy); font-family:var(--mono); font-size:20px; margin-bottom:4px; }
   .proof-item span{ color:var(--slate-soft); font-size:12.5px; }
-  .project-details{ margin:18px 0 10px; }
+  .triage-heading{ margin:22px 0 10px; font-size:15px; }
+  .project-details{ margin:14px 0 10px; }
   .project-details summary{
-    cursor:pointer; color:var(--ink-navy); font-family:var(--mono); font-weight:700;
-    font-size:12px; padding:11px 14px; border:1px solid var(--line); background:var(--paper-2);
+    display:inline-flex; align-items:center; min-height:40px; cursor:pointer;
+    color:var(--ink-navy); font-family:var(--mono); font-weight:700;
+    font-size:11px; letter-spacing:.045em; text-transform:uppercase;
+    padding:9px 15px; border:1px solid var(--amber); border-radius:3px; background:var(--amber);
   }
+  .project-details summary::-webkit-details-marker{ display:none; }
+  .project-details summary::before{ content:"+"; margin-right:8px; font-size:16px; line-height:1; }
+  .project-details[open] summary::before{ content:"−"; }
+  .project-details summary:hover{ background:var(--teal); border-color:var(--teal); color:var(--paper); }
   .project-details[open] summary{ margin-bottom:12px; }
   .contact-cta{
     margin:32px 0 8px; padding:34px !important; border:1px solid var(--line) !important;
@@ -481,8 +488,7 @@
       </div>
       <p class="cal-caption">Live Gmail inbox — all 15 emails labeled and sorted using the triage system below.</p>
 
-      <details class="project-details">
-        <summary>View full 15-email triage log</summary>
+      <h3 class="triage-heading">Triage log: first 8 actions</h3>
       <table>
         <tr><th>#</th><th>Sender</th><th>Subject</th><th>Label</th><th>Action Taken</th></tr>
         <tr><td>1</td><td>J. Whitfield (Board Chair)</td><td>Q3 board deck — review by EOD</td><td class="lbl" style="background:#E4572E">Urgent — Same Day</td><td>Flagged, review block added Mon 4:00 PM</td></tr>
@@ -493,6 +499,12 @@
         <tr><td>6</td><td>D. Chen (Client)</td><td>Can we push our Friday meeting?</td><td class="lbl" style="background:#E4572E">Urgent — Same Day</td><td>Confirmed new time, moved to Mon 2:00 PM</td></tr>
         <tr><td>7</td><td>M. Torres (Prospective Client)</td><td>Pricing inquiry — consulting packages</td><td class="lbl" style="background:#F5A623">Action Needed</td><td>Replied, discovery call set Fri 11:00 AM</td></tr>
         <tr><td>8</td><td>Consulting Weekly</td><td>5 trends shaping consulting in 2026</td><td class="lbl" style="background:#548235">FYI / Read Only</td><td>Batched into Mon 8:30 AM reading block</td></tr>
+      </table>
+
+      <details class="project-details">
+        <summary>View remaining 7 triage entries</summary>
+      <table>
+        <tr><th>#</th><th>Sender</th><th>Subject</th><th>Label</th><th>Action Taken</th></tr>
         <tr><td>9</td><td>HubSpot Academy</td><td>New course: Advanced CRM Reporting</td><td class="lbl" style="background:#548235">FYI / Read Only</td><td>Batched into Mon 8:30 AM reading block</td></tr>
         <tr><td>10</td><td>Manila Business Journal</td><td>Weekly business digest</td><td class="lbl" style="background:#548235">FYI / Read Only</td><td>Batched into Mon 8:30 AM reading block</td></tr>
         <tr><td>11</td><td>LinkedIn News</td><td>Trending in your industry this week</td><td class="lbl" style="background:#548235">FYI / Read Only</td><td>Batched into Mon 8:30 AM reading block</td></tr>
